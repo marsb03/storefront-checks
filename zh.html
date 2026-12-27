@@ -1,0 +1,26 @@
+<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>底價尺 ｜ 賣家定價工作台</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f2f6f5;color:#183631;font:16px/1.6 system-ui,sans-serif}main{max-width:1020px;margin:auto;padding:32px 5%}header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}b{letter-spacing:2px}h1{font-size:clamp(26px,4vw, 40px);margin:25px 0 4px}section,article{padding:22px;border-radius:16px;background:white;margin:18px 0}article{background:#103d37;color:#fff}#fields,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:15px}strong{display:block;font-size:28px;color:#d4ff9e}small{color:#576d68}input,textarea,button{font:inherit;border:1px solid #d4ded9;border-radius:9px;padding:9px;width:100%;color:inherit;background:white}button{width:auto;cursor:pointer;background:#15584e;color:white;padding:9px 15px}button:hover{background:#256c58}label{font-size:14px}input{font-size:18px;margin-top:4px}h2{font-size:20px;margin:0 0 12px}textarea{font:14px/1.6 monospace}table{white-space:nowrap;width:100%;text-align:right;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #ddd}td:first-child,th:first-child{text-align:left}#warn{color:#ffdea4}#err{color:#a42613}button:disabled{opacity:.45}summary{cursor:pointer}a{color:inherit}#ceiling{color:#15584e;font-size:2rem}#rate{max-width:115px;margin:0 12px}#bid{border-left:5px solid #418367}strong{overflow-wrap:anywhere}header a{font-size:14px}section{box-shadow:0 2px 12px #103d3706}button:focus-visible,input:focus-visible{outline:3px solid #719de5}#pay{display:inline-block;background:#14594d;color:white;font-weight:600;border-radius:8px;padding:10px 17px;text-decoration:none}#pay:hover{background:#103d37}</style>
+<main><header><a href="index.html">English</a><b>底價尺　/　01</b><small>單一幣別 ｜ 本機計算 ｜ 成本資料不外傳</small></header>
+<h1>折扣開下去，這單還剩多少？</h1><small>預填為試算範例。請換成自己的費率與成本，關閉頁面前請自行保留數字。</small>
+<article aria-live=polite><div id=result class=grid></div><div id=warn></div></article>
+<section><header><h2>單筆訂單</h2><button id=reset>還原範例</button></header><div id=fields></div></section>
+<section id="bid"><h2>每次點擊最多能花多少？</h2><label>點擊轉訂單率 %<input id="rate" inputmode="decimal" value="2"></label><strong id="ceiling" aria-live="polite"></strong><small>點擊出價上限＝（保本廣告上限 − 目標貢獻）× 點擊轉訂單率。向下取到小數第二位，假設促銷期間轉換率不變。</small></section><section><h2>一次檢查整批商品</h2>完整版可貼上最多 2,000 列商品，模擬廣告漲價，算出全店折扣上限，匯出 CSV。單機使用，免上傳成本表。<p><a id="pay" href="https://marsbee.gumroad.com/l/likzno?utm_source=github_zh&amp;utm_medium=owned&amp;utm_campaign=margin_check">購買離線完整版 · US$9</a></p></section><details><summary>計算依據與限制</summary><p>成交價＝標價 ×（1 − 賣家折扣率）。每單貢獻＝成交價 ×（1 − 比例費率）− 進貨落地成本 − 物流包材 − 固定手續費 − 售後準備 − 其他變動成本 − 每單廣告費。保本廣告上限為扣廣告前的貢獻，負值表示零廣告仍虧。</p><p>達標標價＝（全部每單成本＋目標貢獻）÷（1 − 比例費率）÷（1 − 折扣率），向上取整元。內部保留小數，顯示到分。售後準備可填歷史售後損失除以訂單數。費率按折後金額計。請另核對運費計費基礎、階梯費率、平台取整、稅負和營運固定費。每單貢獻不等於淨利。</p></details><p><a href="catalog.html">AI 改寫後規格跑掉了嗎？免費比對兩個商品標題。</a></p></main>
+<script>
+const $=x=>document.getElementById(x),names='標價,賣家折扣 %,比例費率 %,進貨落地成本,物流包材,固定手續費,售後準備,其他變動成本,每單廣告費,目標貢獻'.split(','),base=[990,10,8,430,65,10,25,0,120,200],titles=['成交價','每單貢獻','保本廣告上限','達標標價'],fmt=v=>v.toLocaleString('zh-TW',{minimumFractionDigits:2,maximumFractionDigits:2})
+function calc(a){
+if(a.length!==10||a.some((v,i)=>!/^\d+(\.\d{1,4})?$/.test(String(v))||+v>1e7||([1,2].includes(i)&&+v>99.99)))throw Error('請填十個非負數，每項最多一千萬、小數四位，百分比最高 99.99')
+let [p,d,f,c,s,h,r,o,m,t]=a.map(Number),q=p*(1-d/100),b=q*(1-f/100)-c-s-h-r-o,z=(c+s+h+r+o+m+t)/(1-f/100)/(1-d/100)
+if(z>1e10)throw Error('達標價過大，請核對費率')
+const units=a.map(v=>BigInt(Math.round(Number(v)*10000))),den=(1000000n-units[1])*(1000000n-units[2]),num=units.slice(3).reduce((x,y)=>x+y)*100000000n
+return [q,b-m,b,Number((num+den-1n)/den)]}
+const inputs=names.map((n,i)=>{let l=document.createElement('label'),x=document.createElement('input');l.textContent=n;x.value=base[i];x.inputMode='decimal';l.append(x);$('fields').append(l);x.oninput=show;return x})
+const vals=()=>inputs.map(x=>x.value.trim())
+function bid(a,y){
+ const r=$('rate').value.trim(),budget=y[2]-Number(a[9])
+ $('ceiling').textContent=!/^\d+(\.\d{1,4})?$/.test(r)||+r>100||+r<=0?'請輸入大於 0 且不超過 100 的轉換率。':budget<0?'零廣告費仍低於目標':fmt(Math.floor(budget*Number(r)+1e-8)/100)
+}
+$('rate').oninput=show
+function show(){$('ceiling').textContent='';try{let a=vals(),y=calc(a);bid(a,y);$('result').innerHTML=y.map((v,i)=>'<div>'+titles[i]+'<strong>'+fmt(v)+'</strong></div>').join('');$('warn').textContent=y[1]<-1e-8?'這單會虧損':y[1]+1e-8<+a[9]?'距目標還差 '+fmt(+a[9]-y[1])+' 元':'已達單筆目標'}catch(e){$('result').textContent='';$('warn').textContent=e.message}}
+$('reset').onclick=()=>{$('rate').value='2';inputs.forEach((x,i)=>x.value=base[i]);show()};show()
+
+</script></html>
