@@ -1,0 +1,24 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Free product title checker for AI edits | Catalog Copy Check</title><meta name=description content="Compare two product titles for changed measurements, missing brand terms and added claims. No sign-up or API key."><style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f5;color:#14283c;font:16px/1.6 system-ui}main{max-width:910px;margin:auto;padding:4%}section{background:white;border-radius:16px;margin:20px 0;padding:24px}h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.04em;line-height:1.08;margin:20px 0 10px}header{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}a{color:#125b57}button,input{font:inherit;padding:10px;border-radius:7px;border:1px solid #bdcbd1}input{width:100%;margin:4px 0 14px}button{cursor:pointer;background:#f5f9fa;color:#125b57;margin:6px 3px 6px 0}#out{background:#fff1d7;border-left:4px solid #de9338;padding:14px;white-space:pre-line;overflow-wrap:anywhere}#buy{background:#16324c;color:white}#buy a{display:inline-block;background:#9ae8ce;color:#132f3d;text-decoration:none;padding:11px 17px;border-radius:7px;font-weight:bold}h2{margin-top:0;font-size:22px}small{color:#516371}</style>
+<main><header><b>Catalog Copy Check</b><a href="index.html">Check promo margins</a></header><h1>Did your rewrite double the bottle size?</h1><p>Compare two product titles before you publish. Your inputs stay in this browser. 免費比對商品標題，不需註冊。</p>
+<section><label>Original · 原標題<input id=a maxlength=500 value="Nova+ travel bottle, 250 ml"></label>
+<label>Rewrite · 改寫稿<input id=b maxlength=500 value="Nova waterproof travel bottle, 500 ml"></label>
+<label>Keep this exact term · 保留詞<input id=c maxlength=80 value="Nova+"></label>
+<button id=bad>Changed specs</button><button id=ok>Same specs</button><button id=zh>中文案例</button>
+<p id=out role=status></p><small>Checks selected numbers, units, one case-sensitive term and a short claim list. A clear result never replaces a final review.</small></section>
+<section id=buy><h2>Review up to 2,000 rows in one pass</h2><p>Match two CSVs by SKU, find missing rows and duplicate titles, then export a review sheet. Includes bilingual instructions and example data. Runs offline. No AI subscription required.</p><a href="https://marsbee.gumroad.com/l/bovbcl?utm_source=github_title&amp;utm_medium=owned&amp;utm_campaign=title_audit">Get the batch checker · US$9</a></section>
+<details><summary>What should I look for?</summary>Compare the product size, model number and material with the original listing. If a rewrite adds an unverified promise, remove it or check the source before publishing. The paid edition checks CSVs locally and does not generate copy.</details></main>
+<script>
+const el=k=>document.getElementById(k),spec=t=>(t.normalize('NFKC').toLowerCase().match(/\d+(?:[.,]\d+)?\s*(?:ml|mm|kg|cm|gb|pack|oz|mg|g|l|%|入|克|毫升)?/gu)||[]).map(v=>v.replace(/\s/g,'')).sort().join(', ')
+function review(){
+ const [a,b,c]=['a','b','c'].map(k=>el(k).value.trim()),flags=[]
+ if(spec(a)!==spec(b))flags.push('Check specs · 規格差異　'+(spec(a)||'—')+' → '+(spec(b)||'—'))
+ if(c&&a.includes(c)!==b.includes(c))flags.push('Term changed · 保留詞異動　'+c)
+ for(let w of ['waterproof','certified','organic','guaranteed','防水','認證','有機','保證'])if(b.toLowerCase().includes(w)&&!a.toLowerCase().includes(w))flags.push('Verify claim · 新增宣稱　'+w)
+ el('out').textContent=!a||!b?'Enter both titles · 請填入兩個標題':flags.join('\n')||'No listed change detected · 未觸發規則，仍需人工確認'
+ el('out').style.background=flags.length||!a||!b?'#fff1d7':'#dcf7eb'
+}
+for(let k of ['a','b','c'])el(k).oninput=review
+for(let [k,a,b,c] of [['bad','Nova+ travel bottle, 250 ml','Nova waterproof travel bottle, 500 ml','Nova+'],['ok','Nova+ travel bottle, 250 ml','250ml travel bottle by Nova+','Nova+'],['zh','小島冷泡茶 6入','小島有機冷泡茶 12入','小島']])el(k).onclick=()=>{el('a').value=a;el('b').value=b;el('c').value=c;review()}
+review()
+</script></html>
