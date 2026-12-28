@@ -19,6 +19,14 @@ Run `node test.cjs` from the project folder for deterministic numerical and text
 
 One currency and a flat fee rate per order. Title checks are heuristics, not a verification of product claims. Inputs stay on device. External store links use campaign parameters and never include your input values. Please use synthetic examples in issues. Do not upload customer data.
 
+## Can the customer pick up the bundle today?
+
+One gift box takes a mug and two tea packs. The shop has six mugs and no tea. A second location has twelve tea packs. Across both locations you have supplies for six boxes. At the pickup desk you can make zero. Move two tea packs to the shop and try again. Local capacity rises to one while total capacity stays at six.
+
+[Try our free Pickup Check](https://price-ruler-tw-28.charchar.chatgpt.site/pickup.html?utm_source=github_readme&utm_campaign=pickup) · [Watch the 18-second walkthrough](https://youtube.com/shorts/_8mnQu0ZCMI)
+
+Use available stock after reservations. Count only other locations under Elsewhere. If your recipe behaves differently, share a fictional example in Issues with the recipe, stock at each location and expected result. Leave out store and customer identifiers.
+
 ## Optional offline editions
 
 We also sell [bulk promotion checks](https://marsbee.gumroad.com/l/likzno?utm_source=github_readme&utm_medium=owned&utm_campaign=margin_check) and [CSV title review](https://marsbee.gumroad.com/l/bovbcl?utm_source=github_readme&utm_medium=owned&utm_campaign=title_audit). Both are independent of these free pages.
