@@ -1,12 +1,21 @@
 # Storefront checks
 
-Three standalone pages for reviewing store promotions and AI-edited product titles. Run locally by opening an HTML file in a modern desktop browser. No build, account, tracking script or API key required.
+Four standalone pages for reviewing store promotions, AI-edited product titles and inventory. Run locally by opening an HTML file in a modern desktop browser. No build, account, tracking script or API key required.
 
 | File | What it checks | Try it online |
 |---|---|---|
 | index.html | Contribution, target price and affordable cost per click for one order | [English](https://price-ruler-tw-28.charchar.chatgpt.site/) |
 | zh.html | 單筆折扣、廣告費與目標貢獻 | [繁體中文](https://price-ruler-tw-28.charchar.chatgpt.site/zh.html) |
 | catalog.html | Two titles, selected measurements, protected term and claims | [Compare titles](https://price-ruler-tw-28.charchar.chatgpt.site/catalog.html) |
+| [inventario.html](inventario.html) | Reposición, datos faltantes y SKU duplicados en Excel | [Español](https://price-ruler-tw-28.charchar.chatgpt.site/inventario.html?utm_source=github_readme&utm_campaign=stock_es) |
+
+## ¿Cuánto cuesta reponer el inventario?
+
+Pega cuatro columnas sin encabezado desde Excel o Google Sheets. Usa SKU, existencias, mínimo y costo unitario en ese orden. Se admiten hasta 500 filas en una moneda. Centavos con coma o punto, sin separador de miles.
+
+El ejemplo deja fuera dos filas con el mismo SKU y otra sin existencias registradas. Para las tres filas válidas faltan **7 unidades** y el costo parcial es **18,75**. Cambia la celda vacía de 0015 a 0 y pulsa **Revisar**. Ahora faltan **10 unidades** y el costo parcial es **42,75**. Revisa los duplicados antes de hacer un pedido.
+
+¿Usas el mismo SKU en varios almacenes? [Cuéntanos cómo los distingues](https://github.com/marsb03/storefront-checks/issues) con filas ficticias. No compartas archivos de clientes ni datos reales.
 
 ## Reproduce the examples
 
