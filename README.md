@@ -9,6 +9,14 @@ Four standalone pages for reviewing store promotions, AI-edited product titles a
 | catalog.html | Two titles, selected measurements, protected term and claims | [Compare titles](https://price-ruler-tw-28.charchar.chatgpt.site/catalog.html) |
 | [inventario.html](inventario.html) | Reposición, datos faltantes y SKU duplicados en Excel | [Español](https://price-ruler-tw-28.charchar.chatgpt.site/inventario.html?utm_source=github_readme&utm_campaign=stock_es) |
 
+## 20% off 翻成兩折，售價會差多少？
+
+原價 NT$1,000，省 20% 後應付 NT$800。若寫成兩折，顧客會以為只要付 NT$200。打開[繁中試算](https://price-ruler-tw-28.charchar.chatgpt.site/taiwan.html?utm_source=github_readme&utm_campaign=tw_copy)，把英文折扣改成 15% off，確認售價為 NT$850。再切換到「最高折扣」，看看漏掉「指定商品」會多承諾什麼。
+
+[25 秒折數教學](https://youtube.com/shorts/a4ePfBUR9ik) · [校稿實錄](https://youtu.be/jOgwAczCtcQ)（示範我們另售的離線工具）
+
+如果你的賣場常遇到其他折扣寫法，歡迎在 [Issues](https://github.com/marsb03/storefront-checks/issues) 留一組虛構原文、譯文、預期售價和大致筆數。請勿提供客戶資料、真實折扣碼或未公開活動。
+
 ## ¿Cuánto cuesta reponer el inventario?
 
 Pega cuatro columnas sin encabezado desde Excel o Google Sheets. Usa SKU, existencias, mínimo y costo unitario en ese orden. Se admiten hasta 500 filas en una moneda. Centavos con coma o punto, sin separador de miles.
