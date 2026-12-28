@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>¿Cuánto falta para reponer? · Local Workbench</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1140px;background:#f7f5ed;color:#193430;padding:clamp(16px,4vw,48px);font:16px/1.5 system-ui,sans-serif}header,footer,.line,.buttons{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}header{padding-bottom:15px;border-bottom:1px solid #c2cfc7;font-weight:750;font-size:14px}header b{font:700 13px ui-monospace,monospace;color:#126454;letter-spacing:.04em}header span:before{content:"";display:inline-block;width:16px;height:15px;vertical-align:-2px;background:repeating-linear-gradient(90deg,#146854 0 4px,transparent 4px 6px);margin-right:7px}
+h1{font:600 clamp(33px,5.4vw,60px)/1.07 Georgia,serif;letter-spacing:-.045em;margin:30px 0 12px}p{margin:9px 0 18px}main{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin:24px 0}section,aside{border-radius:18px;padding:clamp(16px,2.6vw,27px);min-width:0;background:#fff;border:1px solid #d7ded5}h2{font-size:21px;line-height:1.25;margin:0}small,.help{font-size:14px;line-height:1.55;color:#445751}textarea{width:100%;display:block;font:16px/1.6 ui-monospace,monospace;tab-size:10;resize:vertical;min-height:130px;padding:13px;border-radius:10px;border:1px solid #b2c3ba;margin:13px 0;background:#f9faf6;color:#183833;white-space:pre;overflow:auto}button{background:#e8f0ea;color:#143f36;padding:12px 15px;border:0;border-radius:9px;cursor:pointer;font:650 15px system-ui}button:first-child{background:#166752;color:white}button:hover{filter:brightness(.93)}button:last-child{background:transparent;text-decoration:underline}.buttons{justify-content:start;gap:5px}:focus-visible{outline:3px solid #d17b32;outline-offset:3px}aside{background:#113e37;color:#fcfcf1;border:0}aside p{color:#b9e4d2;margin:6px 0 0;font-size:14px}#total{display:block;font:650 clamp(35px,4vw,50px)/1.15 Georgia,serif;overflow-wrap:anywhere;color:#f6dd9b;font-variant-numeric:lining-nums tabular-nums;margin:12px 0 18px}dl{margin:0}dl div{border-top:1px solid #43675f;padding:9px 0;display:flex;gap:16px;justify-content:space-between}dd{font-weight:700;margin:0;text-align:right}#notice{color:#fff4d8;font-weight:650;border-left:3px solid #f3c379;padding-left:12px;margin-top:16px}table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:15px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:11px 7px;overflow-wrap:anywhere;border-bottom:1px solid #dbe2d9}th{font-size:13px;color:#45645d}th:first-child{width:8%}th:nth-child(2){width:22%}th:nth-child(3){width:34%}th:nth-child(4){width:15%}td:nth-child(n+4),th:nth-child(n+4){text-align:right}.bad{background:#fff1e8;color:#842e1b}.low td:nth-child(3){color:#965100;font-weight:650}details{padding:17px 0;font-size:15px}summary{cursor:pointer;font-weight:650}footer{font-size:13px;color:#40564e;border-top:1px solid #c2cfc7;padding-top:20px}a{color:#115948;font-weight:650;text-underline-offset:3px}
+@media(max-width:800px){main{grid-template-columns:1fr}textarea{tab-size:8}thead{position:absolute;clip-path:inset(50%)}table,tbody,tr{display:block}tr{padding:9px 0;border-bottom:1px solid #c8d2ce}td,td:nth-child(n+4){display:grid;grid-template-columns:34% 1fr;text-align:left;border:0;padding:3px 8px;gap:6px}td:before{content:attr(data-label);color:#526058;font-size:13px;font-weight:500}td:nth-child(2){font-weight:700}.buttons{gap:3px}button{padding:11px}}
+</style>
+<header><span>Local Workbench</span><b>INVENTARIO / ES</b></header>
+<h1>¿Cuánto falta para reponer?</h1>
+<p>Pega cuatro columnas de Excel y revisa qué SKU están por debajo del mínimo. El cálculo se hace en tu navegador, sin subir datos.</p>
+<main>
+<section>
+<div class="line"><h2><label for="data">Lista de inventario</label></h2><small id="source">Ejemplo ficticio</small></div>
+<p class="help" id="info"><strong>SKU · Existencias · Mínimo · Costo unitario</strong><br>Hasta 500 filas sin encabezado. Separa las columnas con tabulaciones. Usa una sola moneda y evita datos personales.</p>
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="info" id="data" rows="6" wrap="off"></textarea>
+<div class="buttons"><button id="run">Revisar</button><button id="example">Ver ejemplo</button><button id="clear">Borrar</button></div>
+</section>
+<aside aria-live="polite">
+<h2 id="title">Costo de reposición</h2><strong id="total">—</strong>
+<dl><div><dt>Unidades por reponer</dt><dd id="qty">—</dd></div><div><dt>SKU bajo el mínimo</dt><dd id="low">—</dd></div><div><dt>Filas incluidas</dt><dd id="included">—</dd></div><div><dt>Filas excluidas</dt><dd id="excluded">—</dd></div></dl>
+<p id="notice"></p><p>Solo el faltante hasta el mínimo, al costo indicado. Sin impuestos adicionales, envío ni conversión de moneda.</p>
+</aside>
+</main>
+<section id="report" hidden>
+<h2>Revisión por fila</h2>
+<p class="help">Un guion indica que la fila quedó fuera de los cálculos. Cero es un valor válido. Si falta una fila entera, la herramienta no puede detectarla.</p>
+<table><thead><tr><th>Fila</th><th>SKU</th><th>Estado</th><th>Faltan</th><th>Costo de reponer</th></tr></thead><tbody id="rows"></tbody></table>
+</section>
+<details open><summary>Reglas del cálculo</summary>
+<p>Existencias y mínimo son enteros no negativos. Costo unitario desde cero, con coma o punto y hasta dos decimales (12,50 o 12.50). Hasta 12 cifras antes del separador. Sin separadores de miles, símbolos monetarios, fórmulas ni comillas. El resultado usa coma decimal y espacios para agrupar miles.</p>
+<p>Se recortan espacios en los extremos. Se conservan los ceros iniciales del SKU tal como se pegan. Usa formato de texto en Excel para conservarlos allí. La comparación ignora mayúsculas y minúsculas. Se excluyen todas las filas con el mismo SKU, aunque solo una tenga errores.</p>
+<p>Por fila válida se multiplica el faltante por el costo unitario en centésimas. Si las existencias alcanzan el mínimo, el faltante es cero. El total suma únicamente las filas incluidas.</p>
+</details>
+<footer><span>Creado con asistencia de IA. Vendemos otras herramientas por separado.</span><a href="https://price-ruler-tw-28.charchar.chatgpt.site/missing.html?utm_source=github_es" rel="noreferrer noopener" target="_blank">Ejemplo gratuito de tallas sin datos o agotadas (en inglés) ↗</a></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), area=$('data');
+const demo=['0012\t2\t5\t4,25','0013\t0\t4\t1.50','0014\t8\t8\t0','0015\t\t3\t8,00','A20\t1\t5\t3,20','a20\t3\t5\t3,20'].join('\n');
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');
+const amount=n=>fmt(n/100n)+','+String(n%100n).padStart(2,'0');
+function reset(msg){
+ $('report').hidden=true;$('rows').replaceChildren();
+ for(const key of ['total','qty','low','included','excluded'])$(key).textContent='—';
+ $('title').textContent='Costo de reposición';$('notice').textContent=msg;
+}
+function check(){
+ const raw=area.value;
+ if(raw.length>100000)return reset('Máximo 100 000 caracteres. No se calculó ninguna fila.');
+ if(!raw.trim())return reset('Pega las cuatro columnas para calcular.');
+ if(raw.includes('"'))return reset('Quita las comillas y los saltos de línea dentro de las celdas. No se calculó ninguna fila.');
+ const lines=raw.replace(/\n$/,'').split('\n');
+ if(lines.length>500)return reset('Hay más de 500 filas. No se calculó ninguna fila.');
+ const ids=new Map(),counts=[],details=document.createDocumentFragment();
+ for(const line of lines){
+  const fields=line.split('\t').map(s=>s.trim()),sku=fields[0],key=sku.normalize('NFC').toUpperCase();
+  if(key)ids.set(key,(ids.get(key)||0)+1);
+  counts.push({fields,sku,key});
+ }
+ let q=0n,total=0n,low=0,excluded=0;
+ const labels=['Fila','SKU','Estado','Faltan','Costo'];
+ counts.forEach(({fields,sku,key},i)=>{
+  const [,stock,min,cost]=fields,issues=[];
+  if(!sku)issues.push('Falta el SKU');
+  if(sku.length>100||/[\p{Cc}\p{Cf}\u2028\u2029]/u.test(sku))issues.push('SKU no válido');
+  if(ids.get(key)>1)issues.push('SKU duplicado');
+  if(fields.length!==4)issues.push('Se necesitan 4 columnas');
+  else for(const [value,name,pattern] of [[stock,'existencias',/^\d{1,12}$/],[min,'mínimo',/^\d{1,12}$/],[cost,'costo',/^\d{1,12}([.,]\d{1,2})?$/]]){
+   if(!value)issues.push('Sin dato de '+name);
+   else if(!pattern.test(value))issues.push('Revisa '+name);
+  }
+  const tr=document.createElement('tr');let units='—',price='—',label;
+  if(issues.length){excluded++;tr.className='bad';label='Excluida · '+issues.join(' · ')}
+  else{
+   const [whole,frac='']=cost.split(/[.,]/),cents=BigInt(whole)*100n+BigInt(frac.padEnd(2,'0'));
+   const st=BigInt(stock),target=BigInt(min),need=st<target?target-st:0n;
+   units=fmt(need);price=amount(need*cents);q+=need;total+=need*cents;
+   if(need){low++;tr.className='low'}
+   label=st===0n?(need?'Agotado · bajo el mínimo':'En cero · mínimo 0'):need?'Bajo el mínimo':'Suficiente';
+   if(!cents)label+=' · costo 0';
+  }
+  [i+1,sku?sku.slice(0,100)+(sku.length>100?'…':''):'—',label,units,price].forEach((v,j)=>{
+   const td=document.createElement('td');td.textContent=v;td.dataset.label=labels[j];tr.append(td)
+  });details.append(tr);
+ });
+ const valid=lines.length-excluded;
+ $('rows').replaceChildren(details);$('report').hidden=false;
+ $('title').textContent=!valid?'Sin filas válidas':excluded?'Costo parcial de reposición':'Costo de reposición';
+ $('total').textContent=valid?amount(total):'—';$('qty').textContent=valid?fmt(q):'—';
+ $('low').textContent=valid?low:'—';$('included').textContent=valid;$('excluded').textContent=excluded;
+ $('notice').textContent=!valid?'Corrige las filas excluidas para calcular.':excluded?'Importe parcial. Revisa las filas excluidas antes de comprar.':'Todas las filas se incluyeron en el cálculo.';
+}
+function example(){area.value=demo;$('source').textContent='Ejemplo ficticio';check()}
+$('run').onclick=check;
+$('example').onclick=()=>{if(!area.value||area.value===demo||confirm('¿Sustituir el contenido por el ejemplo?'))example()};
+$('clear').onclick=()=>{area.value='';$('source').textContent='';reset('Pega cuatro columnas y pulsa Revisar.');area.focus()};
+area.oninput=()=>{$('source').textContent=area.value===demo?'Ejemplo ficticio':'';reset('Datos modificados. Pulsa Revisar para recalcular.')};
+example();
+</script>
+</html>
